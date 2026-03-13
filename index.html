@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power of Pee — Turning Waste into Renewable Energy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #E3B23C;
+  --gold-light: #F4C430;
+  --gold-pale: #f9e59a;
+  --green-deep: #1F4D3A;
+  --green-dark: #0E2A1F;
+  --green-mid: #2d6a4f;
+  --green-bright: #52b788;
+  --cream: #F6F3E9;
+  --cream-dark: #ede9d8;
+  --white: #faf9f6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--green-dark);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--green-dark); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(14, 42, 31, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(227, 178, 60, 0.2);
+  transition: all 0.3s;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--cream); font-weight: 400; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: var(--cream); opacity: 0.7;
+  text-decoration: none; font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  transition: all 0.2s;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold); }
+
+/* ===== SECTION BASE ===== */
+section { position: relative; overflow: hidden; }
+
+/* ===== SECTION LABELS ===== */
+.section-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid var(--gold);
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 18px; opacity: 0.85;
+}
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 30% 50%, rgba(31, 77, 58, 0.8) 0%, var(--green-dark) 70%),
+              radial-gradient(ellipse at 80% 20%, rgba(227, 178, 60, 0.07) 0%, transparent 60%);
+  display: flex; align-items: center;
+  padding: 100px 60px 60px;
+}
+
+.hero-canvas {
+  position: absolute; inset: 0; pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 680px;
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900; line-height: 0.95;
+  color: var(--cream); margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+
+.hero-title .gold { color: var(--gold); font-style: italic; }
+
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-style: italic;
+  color: var(--gold-pale); margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-question {
+  font-size: 1.25rem; font-weight: 500;
+  color: var(--cream); margin-bottom: 24px;
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+}
+
+.hero-desc {
+  font-size: 0.95rem; color: rgba(246, 243, 233, 0.7);
+  margin-bottom: 40px; max-width: 560px; line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.1s forwards;
+}
+
+.hero-flow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.3s forwards;
+}
+
+.flow-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: rgba(246, 243, 233, 0.65);
+}
+.flow-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1.5px solid rgba(227, 178, 60, 0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(227, 178, 60, 0.06);
+  transition: all 0.3s;
+  animation: flowPulse 3s infinite;
+}
+.flow-item:nth-child(1) .flow-icon { animation-delay: 0s; }
+.flow-item:nth-child(3) .flow-icon { animation-delay: 0.5s; }
+.flow-item:nth-child(5) .flow-icon { animation-delay: 1s; }
+.flow-item:nth-child(7) .flow-icon { animation-delay: 1.5s; }
+
+.flow-arrow { color: var(--gold); font-size: 1.2rem; opacity: 0.6; }
+
+@keyframes flowPulse {
+  0%, 100% { border-color: rgba(227, 178, 60, 0.4); box-shadow: 0 0 0 0 rgba(227, 178, 60, 0); }
+  50% { border-color: rgba(227, 178, 60, 0.9); box-shadow: 0 0 20px 4px rgba(227, 178, 60, 0.2); }
+}
+
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--green-dark);
+  padding: 14px 32px; border-radius: 6px;
+  font-weight: 700; font-size: 0.9rem; letter-spacing: 0.03em;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.3s;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.5s forwards;
+}
+.hero-cta:hover { background: var(--gold-pale); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(227, 178, 60, 0.35); }
+
+/* Hero side visual */
+.hero-visual {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  width: 420px; height: 420px;
+  opacity: 0;
+  animation: fadeIn 1.2s 1s forwards;
+}
+
+/* Particle canvas */
+#particleCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ===== SECTIONS ===== */
+.content-section {
+  padding: 100px 60px;
+}
+
+.content-section.light {
+  background: var(--cream);
+  color: var(--green-dark);
+}
+.content-section.light .section-badge {
+  color: var(--green-deep);
+  border-color: var(--green-deep);
+}
+.content-section.light p { color: rgba(14, 42, 31, 0.8); }
+.content-section.light .section-title { color: var(--green-dark); }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; line-height: 1.15;
+  color: var(--cream); margin-bottom: 24px;
+}
+.section-title.gold { color: var(--gold); }
+
+.section-lead {
+  font-size: 1.08rem; line-height: 1.85;
+  max-width: 700px; margin-bottom: 32px;
+}
+
+/* 2-col layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+/* ===== DIVIDER ===== */
+.gold-divider {
+  width: 80px; height: 2px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  margin: 24px 0;
+}
+
+/* ===== STAT CARDS ===== */
+.stat-card {
+  background: rgba(31, 77, 58, 0.5);
+  border: 1px solid rgba(227, 178, 60, 0.2);
+  border-radius: 12px; padding: 28px 24px;
+  transition: all 0.3s;
+}
+.stat-card:hover { border-color: rgba(227, 178, 60, 0.6); transform: translateY(-4px); }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 700; color: var(--gold);
+  line-height: 1;
+}
+.stat-unit { font-size: 1rem; color: var(--gold); font-weight: 400; }
+.stat-label { font-size: 0.88rem; color: rgba(246, 243, 233, 0.7); margin-top: 8px; }
+
+/* Light stat card */
+.content-section.light .stat-card {
+  background: rgba(31, 77, 58, 0.08);
+  border-color: rgba(31, 77, 58, 0.2);
+}
+.content-section.light .stat-num { color: var(--green-deep); }
+.content-section.light .stat-unit { color: var(--green-deep); }
+.content-section.light .stat-label { color: rgba(14, 42, 31, 0.7); }
+
+/* ===== CHART ===== */
+.chart-container {
+  background: rgba(14, 42, 31, 0.6);
+  border: 1px solid rgba(227, 178, 60, 0.15);
+  border-radius: 16px; padding: 32px;
+  position: relative;
+}
+
+/* ===== MFC ANIMATION ===== */
+.mfc-diagram {
+  background: rgba(14, 42, 31, 0.7);
+  border: 1px solid rgba(227, 178, 60, 0.2);
+  border-radius: 16px;
+  padding: 40px; text-align: center;
+  position: relative; overflow: hidden;
+}
+
+/* ===== BACTERIA ===== */
+.bacteria-container { position: relative; height: 200px; }
+.bacterium {
+  position: absolute;
+  width: 24px; height: 12px;
+  background: var(--green-bright);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+.bacterium::before, .bacterium::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 3px;
+  background: rgba(82, 183, 136, 0.4);
+  border-radius: 50%;
+}
+.bacterium::before { left: -6px; top: 4px; }
+.bacterium::after { right: -6px; top: 4px; }
+
+/* ===== ELECTRON PATH ===== */
+.electron-path svg { width: 100%; height: auto; }
+
+/* ===== LAYER DIAGRAM ===== */
+.layer-diagram { space-y: 8px; }
+.layer {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 20px; border-radius: 8px;
+  margin-bottom: 8px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.layer:hover { transform: translateX(8px); }
+.layer-color { width: 12px; height: 40px; border-radius: 3px; flex-shrink: 0; }
+.layer-info h4 { font-weight: 600; font-size: 0.95rem; color: var(--cream); }
+.layer-info p { font-size: 0.82rem; color: rgba(246, 243, 233, 0.6); }
+
+/* ===== STEPS ===== */
+.steps-container { counter-reset: step; }
+.step-item {
+  display: flex; gap: 24px; align-items: flex-start;
+  margin-bottom: 32px; opacity: 0;
+  transition: opacity 0.5s, transform 0.5s;
+  transform: translateX(-20px);
+}
+.step-item.visible { opacity: 1; transform: translateX(0); }
+.step-num {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gold); color: var(--green-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-weight: 700; font-size: 1rem;
+  flex-shrink: 0;
+}
+.step-content h4 { font-size: 1rem; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+.step-content p { font-size: 0.88rem; color: rgba(246, 243, 233, 0.65); }
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(227, 178, 60, 0.12), rgba(31, 77, 58, 0.3));
+  border: 1px solid rgba(227, 178, 60, 0.3);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  padding: 24px 28px; margin: 24px 0;
+  font-size: 1.05rem; font-weight: 500;
+  color: var(--cream);
+}
+
+/* ===== REACTOR SIM ===== */
+.reactor-sim {
+  background: rgba(14, 42, 31, 0.8);
+  border: 1px solid rgba(227, 178, 60, 0.2);
+  border-radius: 16px; padding: 40px;
+}
+.reactor-controls {
+  display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.reactor-btn {
+  padding: 10px 22px; border-radius: 6px;
+  border: 1.5px solid rgba(227, 178, 60, 0.4);
+  background: transparent; color: var(--cream);
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+  cursor: pointer; transition: all 0.25s;
+}
+.reactor-btn:hover, .reactor-btn.active {
+  background: var(--gold); color: var(--green-dark);
+  border-color: var(--gold);
+}
+.reactor-display {
+  display: flex; gap: 12px; align-items: center;
+  flex-wrap: wrap; margin-bottom: 28px; min-height: 90px;
+}
+.reactor-unit {
+  width: 60px; height: 80px;
+  background: linear-gradient(180deg, rgba(31, 77, 58, 0.9), rgba(14, 42, 31, 0.9));
+  border: 1.5px solid rgba(82, 183, 136, 0.5);
+  border-radius: 8px 8px 4px 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  position: relative;
+  animation: reactorGlow 2s infinite;
+}
+@keyframes reactorGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(82, 183, 136, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(82, 183, 136, 0.5); }
+}
+.reactor-unit::after {
+  content: ''; position: absolute; bottom: -8px;
+  width: 2px; height: 8px; background: var(--gold);
+  left: 50%; transform: translateX(-50%);
+}
+.reactor-output {
+  background: rgba(227, 178, 60, 0.08);
+  border: 1px solid rgba(227, 178, 60, 0.2);
+  border-radius: 12px; padding: 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.output-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem; font-weight: 700; color: var(--gold);
+}
+.output-label { font-size: 0.8rem; color: rgba(246, 243, 233, 0.6); margin-top: 4px; }
+.output-bar {
+  height: 6px; background: rgba(227, 178, 60, 0.15);
+  border-radius: 3px; margin-top: 8px; overflow: hidden;
+}
+.output-fill {
+  height: 100%; background: var(--gold);
+  border-radius: 3px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== SWOT ===== */
+.swot-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(227, 178, 60, 0.2);
+}
+.swot-cell {
+  padding: 36px 32px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.swot-cell:hover { filter: brightness(1.1); }
+.swot-cell.strength { background: rgba(31, 77, 58, 0.8); border-right: 1px solid rgba(227, 178, 60, 0.15); border-bottom: 1px solid rgba(227, 178, 60, 0.15); }
+.swot-cell.weakness { background: rgba(14, 42, 31, 0.9); border-bottom: 1px solid rgba(227, 178, 60, 0.15); }
+.swot-cell.opportunity { background: rgba(25, 65, 48, 0.8); border-right: 1px solid rgba(227, 178, 60, 0.15); }
+.swot-cell.threat { background: rgba(20, 35, 28, 0.9); }
+.swot-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--gold); margin-bottom: 16px;
+}
+.swot-items { list-style: none; }
+.swot-items li {
+  padding: 6px 0; font-size: 0.88rem;
+  color: rgba(246, 243, 233, 0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-left: 16px; position: relative;
+}
+.swot-items li::before {
+  content: '→'; position: absolute; left: 0;
+  color: var(--gold); font-size: 0.75rem;
+}
+
+/* ===== SDG GRID ===== */
+.sdg-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+.sdg-card {
+  flex: 1; min-width: 140px;
+  padding: 28px 20px; border-radius: 12px;
+  text-align: center; cursor: default;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
+}
+.sdg-card:hover { transform: translateY(-6px); }
+.sdg-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900; margin-bottom: 8px;
+}
+.sdg-title { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; }
+.sdg-desc { font-size: 0.75rem; margin-top: 8px; opacity: 0.8; }
+.sdg-6 { background: rgba(38, 153, 214, 0.15); border: 1px solid rgba(38, 153, 214, 0.4); }
+.sdg-6 .sdg-num { color: #26a0da; }
+.sdg-7 { background: rgba(252, 195, 7, 0.12); border: 1px solid rgba(252, 195, 7, 0.4); }
+.sdg-7 .sdg-num { color: #fcc307; }
+.sdg-11 { background: rgba(253, 157, 36, 0.12); border: 1px solid rgba(253, 157, 36, 0.4); }
+.sdg-11 .sdg-num { color: #fd9d24; }
+.sdg-12 { background: rgba(191, 139, 46, 0.12); border: 1px solid rgba(191, 139, 46, 0.4); }
+.sdg-12 .sdg-num { color: #bf8b2e; }
+.sdg-13 { background: rgba(63, 156, 53, 0.15); border: 1px solid rgba(63, 156, 53, 0.4); }
+.sdg-13 .sdg-num { color: #3f9c35; }
+
+/* ===== ROADMAP ===== */
+.roadmap { position: relative; padding-left: 40px; }
+.roadmap::before {
+  content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.roadmap-item {
+  position: relative; margin-bottom: 32px;
+  opacity: 0; transition: opacity 0.5s, transform 0.5s;
+  transform: translateX(20px);
+}
+.roadmap-item.visible { opacity: 1; transform: translateX(0); }
+.roadmap-item::before {
+  content: ''; position: absolute; left: -36px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold); border: 3px solid var(--green-dark);
+  box-shadow: 0 0 12px rgba(227, 178, 60, 0.5);
+}
+.roadmap-phase {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 4px;
+}
+.roadmap-title { font-size: 1rem; font-weight: 600; color: var(--cream); margin-bottom: 4px; }
+.roadmap-desc { font-size: 0.85rem; color: rgba(246, 243, 233, 0.6); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--green-dark);
+  border-top: 1px solid rgba(227, 178, 60, 0.15);
+  padding: 60px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700; color: var(--gold);
+  margin-bottom: 8px;
+}
+.footer-sub {
+  font-size: 0.85rem; color: rgba(246, 243, 233, 0.5);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.footer-authors {
+  display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.author-item { text-align: center; }
+.author-name { font-size: 0.88rem; font-weight: 600; color: var(--cream); }
+.author-role { font-size: 0.75rem; color: var(--gold); margin-top: 2px; }
+.footer-icons { display: flex; justify-content: center; gap: 20px; font-size: 1.5rem; margin-bottom: 24px; }
+.footer-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.15em;
+  color: rgba(246, 243, 233, 0.3);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== BAR CHART ===== */
+.bar-chart { width: 100%; }
+.bar-group { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.bar-label { width: 130px; font-size: 0.8rem; color: rgba(246, 243, 233, 0.7); text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 28px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+.bar-fill {
+  height: 100%; background: linear-gradient(to right, var(--green-bright), var(--gold));
+  border-radius: 4px; width: 0;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 10px;
+  font-size: 0.75rem; font-weight: 700; color: var(--green-dark);
+}
+.bar-fill.blue { background: linear-gradient(to right, #26a0da, #0077b6); color: white; }
+
+/* ===== IMPACT CARDS ===== */
+.impact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.impact-card {
+  padding: 28px; border-radius: 12px;
+  background: rgba(31, 77, 58, 0.4);
+  border: 1px solid rgba(227, 178, 60, 0.15);
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: all 0.3s;
+}
+.impact-card:hover { border-color: rgba(227, 178, 60, 0.4); transform: scale(1.02); }
+.impact-icon { font-size: 2rem; flex-shrink: 0; }
+.impact-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--gold); margin-bottom: 6px; }
+.impact-card p { font-size: 0.82rem; color: rgba(246, 243, 233, 0.65); line-height: 1.6; }
+
+/* ===== TOOLTIP ===== */
+.tooltip-wrap { position: relative; display: inline-block; cursor: help; }
+.tooltip-wrap .tip {
+  display: none; position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%);
+  background: var(--green-dark); border: 1px solid var(--gold);
+  color: var(--cream); font-size: 0.8rem; padding: 10px 14px;
+  border-radius: 8px; white-space: nowrap; z-index: 100;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.tooltip-wrap:hover .tip { display: block; }
+
+/* ===== SECTION TRANSITION ===== */
+.wave-divider { overflow: hidden; line-height: 0; }
+.wave-divider svg { display: block; }
+
+/* ===== RIVER VIZ ===== */
+.river-viz {
+  background: linear-gradient(180deg, rgba(14, 42, 31, 0.5), rgba(38, 153, 214, 0.1));
+  border: 1px solid rgba(38, 153, 214, 0.2);
+  border-radius: 12px; padding: 24px; text-align: center;
+  position: relative; overflow: hidden; height: 120px;
+}
+.river-text {
+  position: relative; z-index: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700; color: #f44336;
+}
+.river-sub { font-size: 0.82rem; color: rgba(246, 243, 233, 0.7); margin-top: 4px; position: relative; z-index: 2; }
+
+/* Large quote */
+.big-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-style: italic; line-height: 1.5;
+  color: var(--cream); position: relative;
+  padding: 0 40px;
+}
+.big-quote::before {
+  content: '"';
+  position: absolute; left: 0; top: -10px;
+  font-size: 5rem; color: var(--gold); opacity: 0.3;
+  font-family: 'Playfair Display', serif; line-height: 1;
+}
+
+/* ===== CONCLUSION ===== */
+.conclusion-box {
+  background: linear-gradient(135deg, rgba(31, 77, 58, 0.5) 0%, rgba(14, 42, 31, 0.8) 100%);
+  border: 1px solid rgba(227, 178, 60, 0.25);
+  border-radius: 20px; padding: 48px; text-align: center;
+}
+
+/* ===== LIGHT SECTION COLORS ===== */
+.content-section.mid {
+  background: linear-gradient(180deg, var(--green-dark) 0%, rgba(31, 77, 58, 0.3) 100%);
+}
+
+/* GLOW TEXT */
+.glow { text-shadow: 0 0 40px rgba(227, 178, 60, 0.4); }
+
+/* Animated leaf */
+@keyframes leafFloat {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  33% { transform: rotate(3deg) translateY(-8px); }
+  66% { transform: rotate(-2deg) translateY(4px); }
+}
+
+.leaf { display: inline-block; animation: leafFloat 4s ease-in-out infinite; }
+.leaf:nth-child(2) { animation-delay: 1.3s; }
+.leaf:nth-child(3) { animation-delay: 2.6s; }
+
+/* Electron glow animation */
+@keyframes electronFlow {
+  0% { stroke-dashoffset: 1000; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Power<span> of </span>Pee</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#simulation">Simulation</a></li>
+    <li><a href="#impact">Impact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">🔬 Bioenergy Innovation · 2026</div>
+    <h1 class="hero-title">
+      Power<br>of <span class="gold">Pee</span>
+    </h1>
+    <p class="hero-subtitle">Turning Waste into Renewable Energy</p>
+    <p class="hero-question">"What if the waste we throw away every day could power the future?"</p>
+    <p class="hero-desc">
+      Human population continues to grow, bringing increasing demands for resources and waste management solutions. Among these challenges is the growing accumulation of disposable diaper waste.<br><br>
+      But hidden within this waste lies an untapped energy source. <strong>Power of Pee</strong> explores the possibility of transforming urine trapped in disposable diapers into renewable electricity using microbial fuel cell technology.
+    </p>
+
+    <div class="hero-flow">
+      <div class="flow-item">
+        <div class="flow-icon">🧷</div>
+        <span>Diaper</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">
+        <div class="flow-icon">🦠</div>
+        <span>Microbes</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">
+        <div class="flow-icon">⚡</div>
+        <span>Electrons</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">
+        <div class="flow-icon">💡</div>
+        <span>Electricity</span>
+      </div>
+    </div>
+
+    <a href="#problem" class="hero-cta">Explore the Innovation ↓</a>
+  </div>
+
+  <!-- Hero SVG Visual -->
+  <div class="hero-visual">
+    <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="circGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E3B23C" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#E3B23C" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Outer ring -->
+      <circle cx="210" cy="210" r="190" fill="url(#circGrad)"/>
+      <circle cx="210" cy="210" r="190" fill="none" stroke="#E3B23C" stroke-width="1" stroke-dasharray="8 6" opacity="0.3">
+        <animateTransform attributeName="transform" type="rotate" from="0 210 210" to="360 210 210" dur="60s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Middle ring -->
+      <circle cx="210" cy="210" r="130" fill="none" stroke="#52b788" stroke-width="1" stroke-dasharray="4 8" opacity="0.4">
+        <animateTransform attributeName="transform" type="rotate" from="360 210 210" to="0 210 210" dur="30s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Reactor body -->
+      <rect x="150" y="140" width="120" height="150" rx="12" fill="rgba(31,77,58,0.9)" stroke="#E3B23C" stroke-width="2" filter="url(#glow)"/>
+      <rect x="160" y="155" width="100" height="100" rx="6" fill="rgba(14,42,31,0.8)"/>
+      <!-- Liquid -->
+      <rect x="162" y="195" width="96" height="58" rx="4" fill="rgba(82,183,136,0.3)">
+        <animate attributeName="y" values="195;190;195" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="height" values="58;63;58" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Electrode lines -->
+      <line x1="185" y1="155" x2="185" y2="255" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="235" y1="155" x2="235" y2="255" stroke="#2980b9" stroke-width="3" stroke-linecap="round"/>
+      <!-- Labels -->
+      <text x="185" y="148" text-anchor="middle" fill="#c0392b" font-size="10" font-family="Space Mono">−</text>
+      <text x="235" y="148" text-anchor="middle" fill="#2980b9" font-size="10" font-family="Space Mono">+</text>
+      <!-- External circuit -->
+      <path d="M185 140 Q185 100 210 90 Q235 80 235 140" fill="none" stroke="#E3B23C" stroke-width="2" stroke-dasharray="5 3">
+        <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite"/>
+      </path>
+      <!-- Bulb -->
+      <circle cx="210" cy="75" r="16" fill="rgba(227,178,60,0.2)" stroke="#E3B23C" stroke-width="1.5">
+        <animate attributeName="fill" values="rgba(227,178,60,0.2);rgba(227,178,60,0.8);rgba(227,178,60,0.2)" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="210" y="81" text-anchor="middle" font-size="14">💡</text>
+      <!-- Bacteria dots in liquid -->
+      <circle cx="190" cy="220" r="4" fill="#52b788" opacity="0.7">
+        <animate attributeName="cx" values="190;200;190" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="220;215;220" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="215" cy="235" r="3" fill="#52b788" opacity="0.6">
+        <animate attributeName="cx" values="215;205;215" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="240" cy="218" r="4" fill="#52b788" opacity="0.7">
+        <animate attributeName="cy" values="218;225;218" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Electron sparks -->
+      <circle r="3" fill="#E3B23C" filter="url(#glow)">
+        <animateMotion path="M185 200 Q185 140 210 90" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Text label -->
+      <text x="210" y="320" text-anchor="middle" fill="#E3B23C" font-size="11" font-family="Space Mono" letter-spacing="2">MFC REACTOR</text>
+      <text x="210" y="338" text-anchor="middle" fill="rgba(246,243,233,0.5)" font-size="9" font-family="DM Sans">Microbial Fuel Cell</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== S2: GLOBAL PROBLEM ===== -->
+<section id="problem" class="content-section">
+  <div class="section-badge">Seksi 02 — Global Problem</div>
+  <h2 class="section-title reveal">Growing Population,<br><span style="color:var(--gold)">Growing Waste</span></h2>
+  <div class="gold-divider"></div>
+
+  <div class="two-col" style="margin-top: 48px;">
+    <div>
+      <p class="section-lead reveal">
+        Pertumbuhan populasi manusia terus meningkat setiap tahun. Berdasarkan data global, jumlah populasi manusia mencapai lebih dari 300 juta pertumbuhan kumulatif dalam beberapa tahun terakhir. Kelompok umur terbesar berada pada rentang usia 0–4 tahun, yang berarti kebutuhan produk bayi seperti popok sekali pakai juga semakin meningkat.
+      </p>
+      <p class="reveal" style="color:rgba(246,243,233,0.7);font-size:0.95rem;line-height:1.8;margin-bottom:24px;">
+        Popok sekali pakai mengandung <strong style="color:var(--gold)">Super Absorbent Polymer (SAP)</strong> yang mampu menyerap cairan hingga ratusan kali massa awalnya. Namun, bahan ini sangat sulit terurai secara alami dan menjadi salah satu sumber sampah yang paling bermasalah di lingkungan.
+      </p>
+
+      <div class="highlight-box reveal">
+        🚨 <strong>37%</strong> sampah sungai di Surabaya merupakan limbah popok sekali pakai
+      </div>
+
+      <!-- Animated river -->
+      <div class="river-viz reveal" style="margin-top:20px;">
+        <div id="riverDiaper" style="position:absolute;inset:0;pointer-events:none;"></div>
+        <div class="river-text">37%</div>
+        <div class="river-sub">Proporsi limbah popok dari total sampah sungai Surabaya</div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Population Chart -->
+      <div class="chart-container reveal">
+        <div style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--gold);margin-bottom:20px;text-transform:uppercase;">Pertumbuhan Populasi Global (Miliar)</div>
+        <div class="bar-chart" id="popChart">
+          <div class="bar-group"><div class="bar-label">1990</div><div class="bar-track"><div class="bar-fill" data-width="55">5.3B</div></div></div>
+          <div class="bar-group"><div class="bar-label">2000</div><div class="bar-track"><div class="bar-fill" data-width="63">6.1B</div></div></div>
+          <div class="bar-group"><div class="bar-label">2010</div><div class="bar-track"><div class="bar-fill" data-width="73">6.9B</div></div></div>
+          <div class="bar-group"><div class="bar-label">2020</div><div class="bar-track"><div class="bar-fill" data-width="83">7.9B</div></div></div>
+          <div class="bar-group"><div class="bar-label">2024</div><div class="bar-track"><div class="bar-fill" data-width="88">8.2B</div></div></div>
+        </div>
+        <div style="margin-top:28px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--gold);margin-bottom:16px;text-transform:uppercase;">Estimasi Limbah Popok (Juta Ton/Tahun)</div>
+        <div class="bar-chart" id="diaperChart">
+          <div class="bar-group"><div class="bar-label">Indonesia</div><div class="bar-track"><div class="bar-fill blue" data-width="38">~1.2M T</div></div></div>
+          <div class="bar-group"><div class="bar-label">Asia Tenggara</div><div class="bar-track"><div class="bar-fill blue" data-width="62">~4.8M T</div></div></div>
+          <div class="bar-group"><div class="bar-label">Global</div><div class="bar-track"><div class="bar-fill blue" data-width="90">~17M T</div></div></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="three-col" style="margin-top:20px;">
+        <div class="stat-card reveal">
+          <div class="stat-num">8.2<span class="stat-unit">B</span></div>
+          <div class="stat-label">Populasi dunia saat ini</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">17<span class="stat-unit">M T</span></div>
+          <div class="stat-label">Limbah popok/tahun global</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">500<span class="stat-unit">thn</span></div>
+          <div class="stat-label">Waktu terurai popok plastik</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S3: SCIENCE ===== -->
+<section id="science" class="content-section" style="background:linear-gradient(180deg, rgba(31,77,58,0.25) 0%, var(--green-dark) 100%);">
+  <div class="section-badge">Seksi 03 — The Science</div>
+  <h2 class="section-title reveal">Bagaimana Teknologi Ini <span style="color:var(--gold)">Bekerja?</span></h2>
+  <p class="section-lead reveal" style="color:rgba(246,243,233,0.75);">
+    Teknologi <strong style="color:var(--gold)">Microbial Fuel Cell / Sel Tunam Mikrob (STM)</strong> memanfaatkan aktivitas metabolisme mikroorganisme untuk menghasilkan energi listrik melalui proses bioelektrokimia anaerob.
+  </p>
+
+  <!-- MFC Diagram -->
+  <div class="mfc-diagram reveal" style="margin-bottom:48px;">
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <defs>
+        <filter id="glow2">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="arrowGold" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#E3B23C"/>
+        </marker>
+        <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#26a0da"/>
+        </marker>
+      </defs>
+
+      <!-- Chamber -->
+      <rect x="60" y="50" width="280" height="200" rx="10" fill="rgba(31,77,58,0.8)" stroke="#52b788" stroke-width="2"/>
+      <rect x="440" y="50" width="300" height="200" rx="10" fill="rgba(14,42,31,0.8)" stroke="#26a0da" stroke-width="2"/>
+
+      <!-- Labels -->
+      <text x="200" y="40" text-anchor="middle" fill="#52b788" font-size="13" font-family="Space Mono" font-weight="700">ANODE CHAMBER</text>
+      <text x="590" y="40" text-anchor="middle" fill="#26a0da" font-size="13" font-family="Space Mono" font-weight="700">CATHODE CHAMBER</text>
+
+      <!-- Liquid left -->
+      <rect x="62" y="120" width="276" height="128" rx="0 0 10 10" fill="rgba(82,183,136,0.2)"/>
+      <!-- Liquid right -->
+      <rect x="442" y="120" width="296" height="128" rx="0 0 10 10" fill="rgba(38,153,214,0.15)"/>
+
+      <!-- Proton membrane -->
+      <rect x="345" y="50" width="90" height="200" fill="rgba(227,178,60,0.08)" stroke="#E3B23C" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="390" y="160" text-anchor="middle" fill="#E3B23C" font-size="9" font-family="Space Mono" transform="rotate(-90 390 160)">PROTON MEMBRANE</text>
+
+      <!-- Anode electrode -->
+      <rect x="100" y="80" width="12" height="160" rx="3" fill="#c0392b" filter="url(#glow2)"/>
+      <text x="106" y="75" text-anchor="middle" fill="#c0392b" font-size="11" font-family="Space Mono">ANODE (−)</text>
+
+      <!-- Cathode electrode -->
+      <rect x="680" y="80" width="12" height="160" rx="3" fill="#26a0da" filter="url(#glow2)"/>
+      <text x="686" y="75" text-anchor="middle" fill="#26a0da" font-size="11" font-family="Space Mono">CATHODE (+)</text>
+
+      <!-- Bacteria in anode -->
+      <ellipse cx="180" cy="175" rx="20" ry="10" fill="#52b788" opacity="0.7">
+        <animate attributeName="cx" values="180;200;180" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="220" cy="195" rx="16" ry="8" fill="#52b788" opacity="0.6">
+        <animate attributeName="cy" values="195;185;195" dur="2.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="260" cy="165" rx="18" ry="9" fill="#52b788" opacity="0.65">
+        <animate attributeName="cx" values="260;245;260" dur="2s" repeatCount="indefinite"/>
+      </ellipse>
+      <text x="200" y="230" text-anchor="middle" fill="rgba(82,183,136,0.8)" font-size="9" font-family="DM Sans">Geobacter / Shewanella</text>
+
+      <!-- Electrons: anode to cathode via external circuit -->
+      <path d="M112 80 Q112 20 390 20 Q660 20 686 80" fill="none" stroke="#E3B23C" stroke-width="2.5" stroke-dasharray="8 4">
+        <animate attributeName="stroke-dashoffset" from="200" to="0" dur="2s" repeatCount="indefinite"/>
+      </path>
+      <!-- Electron particle -->
+      <circle r="5" fill="#E3B23C" filter="url(#glow2)">
+        <animateMotion path="M112 80 Q112 20 390 20 Q660 20 686 80" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="390" y="15" text-anchor="middle" fill="#E3B23C" font-size="9" font-family="Space Mono">e⁻ external circuit</text>
+
+      <!-- Proton arrows -->
+      <line x1="340" y1="165" x2="345" y2="165" stroke="#E3B23C" stroke-width="1" marker-end="url(#arrowGold)"/>
+      <text x="370" y="190" text-anchor="middle" fill="#E3B23C" font-size="8" font-family="Space Mono">H⁺</text>
+
+      <!-- O2 + H2O in cathode -->
+      <text x="580" y="185" text-anchor="middle" fill="rgba(38,153,214,0.8)" font-size="10" font-family="DM Sans">O₂ + H⁺ + e⁻ → H₂O</text>
+
+      <!-- Organic input -->
+      <text x="200" y="145" text-anchor="middle" fill="rgba(246,243,233,0.5)" font-size="9" font-family="DM Sans">Organik (urine) → CO₂ + H⁺ + e⁻</text>
+
+      <!-- Bulb at top -->
+      <circle cx="390" cy="20" r="0" fill="transparent"/>
+      <text x="760" y="160" text-anchor="middle" font-size="24">💡</text>
+      <text x="760" y="178" text-anchor="middle" fill="rgba(246,243,233,0.5)" font-size="8" font-family="Space Mono">OUTPUT</text>
+    </svg>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:16px;" class="reveal">Prinsip Kerja STM</h3>
+      <div class="steps-container">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Dekomposisi Organik</h4>
+            <p>Bakteri anaerogenik menguraikan material organik dalam urine (substrat) di kompartemen anoda.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Pelepasan Elektron dan Proton</h4>
+            <p>Proses metabolisme bakteri menghasilkan elektron (e⁻) dan ion hidrogen (H⁺).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Aliran Elektron (Arus Listrik)</h4>
+            <p>Elektron mengalir melalui rangkaian eksternal dari anoda ke katoda, menciptakan arus listrik.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Reduksi di Katoda</h4>
+            <p>Ion H⁺ bergerak melalui membran menuju katoda, bergabung dengan O₂ membentuk air.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:24px;" class="reveal">Bakteri Penghasil Listrik</h3>
+
+      <div class="stat-card reveal" style="margin-bottom:16px;cursor:pointer;" title="Klik untuk info lebih">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+          <div style="font-size:2rem;">🦠</div>
+          <div>
+            <div style="font-weight:700;color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;">Geobacter sulfurreducens</div>
+            <div style="font-size:0.78rem;color:rgba(246,243,233,0.5);font-family:'Space Mono',monospace;">Proteobacteria</div>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:rgba(246,243,233,0.7);">Bakteri anaerob yang sangat efisien dalam mentransfer elektron ke elektroda melalui biofilm konduktif dan nanowire. Ditemukan di sedimen sungai dan tanah.</p>
+      </div>
+
+      <div class="stat-card reveal">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+          <div style="font-size:2rem;">🔬</div>
+          <div>
+            <div style="font-weight:700;color:var(--green-bright);font-family:'Playfair Display',serif;font-style:italic;">Shewanella oneidensis</div>
+            <div style="font-size:0.78rem;color:rgba(246,243,233,0.5);font-family:'Space Mono',monospace;">Gammaproteobacteria</div>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:rgba(246,243,233,0.7);">Bakteri fakultatif yang mampu mentransfer elektron secara langsung maupun melalui mediator kimia. Toleran terhadap berbagai kondisi lingkungan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S4: DIAPER STRUCTURE ===== -->
+<section class="content-section light">
+  <div class="section-badge">Seksi 04 — Struktur Popok</div>
+  <h2 class="section-title reveal">Struktur Popok <span style="color:var(--green-deep)">Sekali Pakai</span></h2>
+  <div class="gold-divider" style="background:linear-gradient(to right, var(--green-deep), transparent);"></div>
+
+  <div class="two-col" style="margin-top:40px;">
+    <div>
+      <p class="reveal" style="color:rgba(14,42,31,0.75);line-height:1.8;margin-bottom:32px;">
+        Popok sekali pakai modern memiliki struktur berlapis yang dirancang untuk menyerap dan menahan cairan secara efisien. Setiap lapisan memiliki fungsi spesifik, dengan lapisan inti yang mengandung <strong>Super Absorbent Polymer (SAP)</strong> sebagai komponen utama.
+      </p>
+
+      <div class="layer-diagram reveal">
+        <div class="layer" style="background:rgba(227,178,60,0.08);border:1px solid rgba(227,178,60,0.2);">
+          <div class="layer-color" style="background:#F4C430;"></div>
+          <div class="layer-info">
+            <h4 style="color:var(--green-dark);">Top Sheet (Lapisan Permukaan)</h4>
+            <p style="color:rgba(14,42,31,0.6);">Non-woven fabric yang bersentuhan langsung dengan kulit. Mengalirkan cairan dengan cepat ke bawah.</p>
+          </div>
+        </div>
+        <div class="layer" style="background:rgba(31,77,58,0.08);border:1px solid rgba(31,77,58,0.2);">
+          <div class="layer-color" style="background:#52b788;"></div>
+          <div class="layer-info">
+            <h4 style="color:var(--green-dark);">Acquisition Layer</h4>
+            <p style="color:rgba(14,42,31,0.6);">Mendistribusikan cairan secara merata ke seluruh area penyerapan.</p>
+          </div>
+        </div>
+        <div class="layer" style="background:rgba(31,77,58,0.15);border:1px solid rgba(31,77,58,0.3);">
+          <div class="layer-color" style="background:#1F4D3A;"></div>
+          <div class="layer-info">
+            <h4 style="color:var(--green-dark);">Absorption Core (Inti SAP)</h4>
+            <p style="color:rgba(14,42,31,0.6);">Mengandung SAP dan selulosa pulp. SAP mampu menyerap hingga <strong>1.000× massa awalnya</strong> dan membentuk gel hidrat.</p>
+          </div>
+        </div>
+        <div class="layer" style="background:rgba(14,42,31,0.08);border:1px solid rgba(14,42,31,0.15);">
+          <div class="layer-color" style="background:#0E2A1F;"></div>
+          <div class="layer-info">
+            <h4 style="color:var(--green-dark);">Back Sheet</h4>
+            <p style="color:rgba(14,42,31,0.6);">Lapisan PE/PP yang mencegah kebocoran keluar. Terbuat dari polimer sintetis yang tidak dapat terurai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="stat-card" style="background:rgba(31,77,58,0.06);border:1px solid rgba(31,77,58,0.15);margin-bottom:24px;">
+        <div class="stat-num" style="color:var(--green-deep);">1000<span class="stat-unit" style="color:var(--green-deep);">×</span></div>
+        <div class="stat-label" style="color:rgba(14,42,31,0.6);">Kemampuan SAP menyerap cairan relatif terhadap massa awalnya</div>
+      </div>
+
+      <!-- SAP Animation -->
+      <div style="background:rgba(31,77,58,0.08);border:1px solid rgba(31,77,58,0.2);border-radius:12px;padding:28px;text-align:center;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--green-deep);text-transform:uppercase;margin-bottom:20px;">Animasi SAP Menyerap Urine</div>
+        <canvas id="sapCanvas" width="280" height="180" style="border-radius:8px;background:rgba(14,42,31,0.05);"></canvas>
+        <p style="font-size:0.78rem;color:rgba(14,42,31,0.5);margin-top:12px;">Partikel SAP mengembang saat menyerap cairan</p>
+      </div>
+
+      <div class="highlight-box" style="background:linear-gradient(135deg,rgba(31,77,58,0.1),rgba(227,178,60,0.05));border-color:var(--green-deep);color:var(--green-dark);margin-top:20px;">
+        ⚗️ Gel SAP yang terperangkap dalam popok bekas mengandung <strong>urine terkonsentrasi</strong> — substrat ideal untuk Sel Tunam Mikrob.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S5: METHOD ===== -->
+<section id="method" class="content-section">
+  <div class="section-badge">Seksi 05 — Metode</div>
+  <h2 class="section-title reveal">Metode <span style="color:var(--gold)">Penelitian</span></h2>
+  <div class="gold-divider"></div>
+
+  <div class="two-col" style="margin-top:48px;">
+    <div>
+      <div class="steps-container">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Pengumpulan Popok Bekas</h4>
+            <p>Popok bekas yang telah digunakan dikumpulkan sebagai sumber material uji.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Ekstraksi Gel Urine</h4>
+            <p>Gel SAP yang mengandung urine diekstraksi dari lapisan inti popok dan disiapkan sebagai substrat.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Persiapan Substrat Mikrob</h4>
+            <p>Gel urine dicampur dengan tanah (sebagai sumber komunitas mikroorganisme alami) dengan perbandingan yang telah ditentukan.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Perakitan Reaktor STM</h4>
+            <p>Reaktor jar dirakit dengan substrat, elektroda logam (Zn, Cu, Fe, Al), dan kabel penghubung untuk membentuk rangkaian.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Pengukuran Tegangan & Arus</h4>
+            <p>Multimeter digunakan untuk mengukur tegangan (V) dan arus (I) dua kali sehari, pagi dan sore, selama beberapa hari.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Reactor illustration -->
+      <div class="chart-container reveal">
+        <div style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--gold);margin-bottom:24px;text-transform:uppercase;">Ilustrasi Reaktor Jar STM</div>
+        <svg viewBox="0 0 300 280" style="width:100%;max-width:300px;margin:0 auto;display:block;">
+          <defs>
+            <linearGradient id="jarGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(31,77,58,0.9)"/>
+              <stop offset="100%" stop-color="rgba(14,42,31,0.9)"/>
+            </linearGradient>
+          </defs>
+          <!-- Jar body -->
+          <path d="M70 60 L70 240 Q70 260 90 260 L210 260 Q230 260 230 240 L230 60 Z" fill="url(#jarGrad)" stroke="#52b788" stroke-width="2"/>
+          <!-- Jar mouth -->
+          <rect x="60" y="45" width="180" height="20" rx="5" fill="rgba(31,77,58,0.8)" stroke="#52b788" stroke-width="2"/>
+          <!-- Contents: Tanah -->
+          <rect x="72" y="180" width="156" height="78" fill="rgba(101,67,33,0.4)"/>
+          <text x="150" y="225" text-anchor="middle" fill="rgba(200,150,100,0.6)" font-size="9" font-family="DM Sans">Tanah + Substrat</text>
+          <!-- Urine gel layer -->
+          <rect x="72" y="145" width="156" height="35" fill="rgba(82,183,136,0.25)"/>
+          <text x="150" y="168" text-anchor="middle" fill="rgba(82,183,136,0.7)" font-size="9" font-family="DM Sans">Gel Urine + Mikrob</text>
+          <!-- Electrodes -->
+          <rect x="110" y="50" width="8" height="160" rx="2" fill="#c0a020"/>
+          <rect x="182" y="50" width="8" height="160" rx="2" fill="#a0a0a0"/>
+          <!-- Labels -->
+          <text x="114" y="43" text-anchor="middle" fill="#c0a020" font-size="8" font-family="Space Mono">Zn</text>
+          <text x="186" y="43" text-anchor="middle" fill="#a0a0a0" font-size="8" font-family="Space Mono">Cu</text>
+          <!-- Wires -->
+          <path d="M114 50 Q114 25 150 20 Q186 15 186 50" fill="none" stroke="#E3B23C" stroke-width="2">
+            <animate attributeName="stroke-dasharray" values="0 100;100 0" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Multimeter -->
+          <rect x="120" y="8" width="60" height="28" rx="5" fill="rgba(20,20,20,0.8)" stroke="#E3B23C" stroke-width="1"/>
+          <text x="150" y="22" text-anchor="middle" fill="#E3B23C" font-size="8" font-family="Space Mono" font-weight="700">METER</text>
+          <text x="150" y="32" text-anchor="middle" fill="#52b788" font-size="7" font-family="Space Mono" id="voltDisplay">0.42V</text>
+          <!-- Electron animation -->
+          <circle r="4" fill="#E3B23C" opacity="0">
+            <animateMotion path="M114 50 Q114 25 150 20 Q186 15 186 50" dur="1.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
+          <div style="background:rgba(14,42,31,0.5);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Elektroda</div>
+            <div style="font-size:0.85rem;color:rgba(246,243,233,0.8);">Zn · Cu · Fe · Al</div>
+          </div>
+          <div style="background:rgba(14,42,31,0.5);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Pengukuran</div>
+            <div style="font-size:0.85rem;color:rgba(246,243,233,0.8);">2× sehari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S6: RESULTS ===== -->
+<section id="results" class="content-section" style="background:linear-gradient(180deg,var(--green-dark) 0%,rgba(31,77,58,0.15) 100%);">
+  <div class="section-badge">Seksi 06 — Hasil</div>
+  <h2 class="section-title reveal">Hasil <span style="color:var(--gold)">Eksperimen</span></h2>
+  <div class="gold-divider"></div>
+  <p class="section-lead reveal" style="color:rgba(246,243,233,0.7);">
+    Pengukuran dilakukan dua kali sehari menggunakan multimeter untuk memperoleh nilai tegangan dan arus listrik. Dari data tersebut kemudian dihitung <strong style="color:var(--gold)">power density</strong> yang menjadi indikator kinerja sel tunam mikrob.
+  </p>
+
+  <div class="two-col" style="margin-top:40px;">
+    <div>
+      <!-- Voltage Chart -->
+      <div class="chart-container reveal" style="margin-bottom:24px;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--gold);margin-bottom:20px;text-transform:uppercase;">Tegangan Output (mV) — Per Hari</div>
+        <canvas id="voltageChart" width="400" height="180"></canvas>
+      </div>
+      <!-- Current Chart -->
+      <div class="chart-container reveal">
+        <div style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--green-bright);margin-bottom:20px;text-transform:uppercase;">Arus Output (µA) — Per Reaktor</div>
+        <div class="bar-chart">
+          <div class="bar-group"><div class="bar-label">Kontrol</div><div class="bar-track"><div class="bar-fill" data-width="22" style="background:linear-gradient(to right,#52b788,#26a0da);">38 µA</div></div></div>
+          <div class="bar-group"><div class="bar-label">Tipe A (Zn-Cu)</div><div class="bar-track"><div class="bar-fill" data-width="55" style="background:linear-gradient(to right,#52b788,#26a0da);">87 µA</div></div></div>
+          <div class="bar-group"><div class="bar-label">Tipe B (Fe-Cu)</div><div class="bar-track"><div class="bar-fill" data-width="68" style="background:linear-gradient(to right,#52b788,#26a0da);">112 µA</div></div></div>
+          <div class="bar-group"><div class="bar-label">Tipe C (Al-Cu)</div><div class="bar-track"><div class="bar-fill" data-width="78" style="background:linear-gradient(to right,#52b788,#26a0da);">128 µA</div></div></div>
+          <div class="bar-group"><div class="bar-label">Tipe D (Mixed)</div><div class="bar-track"><div class="bar-fill" data-width="90" style="background:linear-gradient(to right,#52b788,var(--gold));">148 µA</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Power density chart -->
+      <div class="chart-container reveal" style="margin-bottom:24px;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--gold);margin-bottom:20px;text-transform:uppercase;">Power Density (mW/m²)</div>
+        <canvas id="powerChart" width="400" height="200"></canvas>
+      </div>
+
+      <div class="highlight-box reveal">
+        📊 Output listrik yang dihasilkan masih dalam skala mikro, namun menunjukkan bahwa <strong>limbah popok dapat menjadi sumber energi bioelektrik yang potensial</strong> dengan pengembangan lebih lanjut.
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+        <div class="stat-card reveal">
+          <div class="stat-num">148<span class="stat-unit">µA</span></div>
+          <div class="stat-label">Arus tertinggi — Reaktor D</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num">150<span class="stat-unit">mW</span></div>
+          <div class="stat-label">Potensi output berkelanjutan (literatur)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S7: SIMULATION ===== -->
+<section id="simulation" class="content-section light">
+  <div class="section-badge">Seksi 07 — Simulasi</div>
+  <h2 class="section-title reveal">Simulasi Penyusunan <span style="color:var(--green-deep)">Reaktor Seri</span></h2>
+  <div class="gold-divider" style="background:linear-gradient(to right, var(--green-deep), transparent);"></div>
+  <p class="reveal" style="color:rgba(14,42,31,0.7);line-height:1.8;margin-bottom:40px;max-width:700px;">
+    Sel tunam mikrob dapat disusun secara <strong>seri</strong> untuk meningkatkan tegangan listrik secara signifikan. Semakin banyak unit STM yang tersusun, semakin besar tegangan dan daya yang dihasilkan.
+  </p>
+
+  <div class="reactor-sim reveal">
+    <div style="font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;">Pilih Jumlah Reaktor:</div>
+    <div class="reactor-controls">
+      <button class="reactor-btn active" onclick="setReactors(1)">1 Reaktor</button>
+      <button class="reactor-btn" onclick="setReactors(5)">5 Reaktor</button>
+      <button class="reactor-btn" onclick="setReactors(10)">10 Reaktor</button>
+      <button class="reactor-btn" onclick="setReactors(50)">50 Reaktor</button>
+      <button class="reactor-btn" onclick="setReactors(100)">100 Reaktor</button>
+    </div>
+
+    <div id="reactorDisplay" class="reactor-display"></div>
+
+    <div class="reactor-output">
+      <div>
+        <div class="output-val" id="voltOut">0.42<span style="font-size:1rem;font-weight:400;">V</span></div>
+        <div class="output-label">Tegangan Estimasi</div>
+        <div class="output-bar"><div class="output-fill" id="voltBar" style="width:2%;"></div></div>
+      </div>
+      <div>
+        <div class="output-val" id="powerOut">0.18<span style="font-size:1rem;font-weight:400;">mW</span></div>
+        <div class="output-label">Daya Estimasi</div>
+        <div class="output-bar"><div class="output-fill" id="powerBar" style="width:2%;"></div></div>
+      </div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:600;color:var(--cream);margin-bottom:4px;" id="useCase">🔦 LED Indikator</div>
+        <div class="output-label">Estimasi Penggunaan</div>
+      </div>
+      <div>
+        <div style="font-size:2rem;" id="powerEmoji">🔦</div>
+        <div class="output-label" id="energyNote">Cukup untuk LED kecil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S8: FUTURE ===== -->
+<section class="content-section">
+  <div class="section-badge">Seksi 08 — Pengembangan</div>
+  <h2 class="section-title reveal">Potensi <span style="color:var(--gold)">Pengembangan</span></h2>
+  <div class="gold-divider"></div>
+
+  <div class="two-col" style="margin-top:48px;">
+    <div>
+      <p class="reveal" style="color:rgba(246,243,233,0.7);line-height:1.8;margin-bottom:40px;">
+        Pengembangan teknologi Power of Pee memiliki potensi besar untuk diterapkan dalam sistem pengolahan limbah berbasis bioenergi. Dengan optimasi lebih lanjut pada material elektroda, desain reaktor, dan komunitas mikroorganisme, output energi dapat ditingkatkan secara signifikan.
+      </p>
+
+      <div class="roadmap" id="roadmap">
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Fase 1</div>
+          <div class="roadmap-title">Penelitian Laboratorium</div>
+          <div class="roadmap-desc">Optimasi substrat, elektroda, dan komunitas mikrob di skala lab.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Fase 2</div>
+          <div class="roadmap-title">Prototipe Terskala</div>
+          <div class="roadmap-desc">Pengembangan reaktor multi-unit dengan efisiensi yang lebih tinggi.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Fase 3</div>
+          <div class="roadmap-title">Pilot Pengolahan Limbah</div>
+          <div class="roadmap-desc">Integrasi dengan fasilitas pengolahan limbah popok skala kecil.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Fase 4</div>
+          <div class="roadmap-title">Integrasi Sanitasi Kota</div>
+          <div class="roadmap-desc">Koneksi dengan sistem sanitasi perkotaan dan TPA terkelola.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Fase 5</div>
+          <div class="roadmap-title">Kolaborasi Industri</div>
+          <div class="roadmap-desc">Kemitraan dengan produsen popok dan pengelola limbah.</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">Fase 6</div>
+          <div class="roadmap-title">Infrastruktur Bioenergi Cerdas</div>
+          <div class="roadmap-desc">Smart bioenergy grid terintegrasi dalam sistem kota berkelanjutan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="impact-grid">
+        <div class="impact-card">
+          <div class="impact-icon">🏭</div>
+          <div>
+            <h4>Fasilitas Pengolahan Limbah</h4>
+            <p>Pusat pemrosesan limbah popok terintegrasi dengan sistem bioenergi.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">⚡</div>
+          <div>
+            <h4>Pembangkit Bioenergi Skala Kecil</h4>
+            <p>Microgrid bioenergi untuk komunitas dan perumahan.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">🏙️</div>
+          <div>
+            <h4>Integrasi Sanitasi Kota</h4>
+            <p>Sistem pengelolaan limbah kota yang menghasilkan energi.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">🔬</div>
+          <div>
+            <h4>Material Elektroda Efisien</h4>
+            <p>R&D material elektroda berbasis karbon dan biochar untuk efisiensi maksimal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S9: ENVIRONMENTAL ===== -->
+<section id="impact" class="content-section" style="background:linear-gradient(180deg,rgba(31,77,58,0.2) 0%,var(--green-dark) 100%);">
+  <div class="section-badge">Seksi 09 — Dampak</div>
+  <h2 class="section-title reveal">Dampak Lingkungan <span style="color:var(--gold)">& SDGs</span></h2>
+  <div class="gold-divider"></div>
+
+  <div class="two-col" style="margin-top:48px;">
+    <div>
+      <p class="section-lead reveal">
+        Power of Pee berpotensi mengurangi timbunan limbah popok sekaligus menghasilkan energi listrik ramah lingkungan, mendukung transisi menuju ekonomi sirkular.
+      </p>
+
+      <div class="impact-grid reveal">
+        <div class="impact-card">
+          <div class="impact-icon">♻️</div>
+          <div>
+            <h4>Pengurangan Limbah</h4>
+            <p>Mengalihkan popok dari TPA menjadi bahan baku energi terbarukan.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">🌊</div>
+          <div>
+            <h4>Penyelamatan Sungai</h4>
+            <p>Mengurangi 37% kontribusi popok terhadap pencemaran sungai perkotaan.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">🌱</div>
+          <div>
+            <h4>Ekonomi Sirkular</h4>
+            <p>Mengubah limbah menjadi sumber daya—model circular bioeconomy.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon">🌍</div>
+          <div>
+            <h4>Pengurangan Emisi</h4>
+            <p>Mencegah emisi metana dari dekomposisi limbah organik di TPA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sdg-grid reveal">
+        <div class="sdg-card sdg-6">
+          <div class="sdg-num">6</div>
+          <div class="sdg-title">Clean Water</div>
+          <div class="sdg-desc">Mengurangi pencemaran sungai dari limbah popok</div>
+        </div>
+        <div class="sdg-card sdg-7">
+          <div class="sdg-num">7</div>
+          <div class="sdg-title">Clean Energy</div>
+          <div class="sdg-desc">Energi terbarukan dari biomassa limbah</div>
+        </div>
+        <div class="sdg-card sdg-11">
+          <div class="sdg-num">11</div>
+          <div class="sdg-title">Sustainable Cities</div>
+          <div class="sdg-desc">Pengelolaan limbah perkotaan yang berkelanjutan</div>
+        </div>
+        <div class="sdg-card sdg-12">
+          <div class="sdg-num">12</div>
+          <div class="sdg-title">Responsible Consumption</div>
+          <div class="sdg-desc">Mengoptimalkan daur ulang dan pemanfaatan kembali</div>
+        </div>
+        <div class="sdg-card sdg-13" style="flex:1 1 100%;">
+          <div class="sdg-num">13</div>
+          <div class="sdg-title">Climate Action</div>
+          <div class="sdg-desc">Mengurangi emisi karbon dan dampak perubahan iklim dari pengelolaan sampah</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S10: SWOT ===== -->
+<section class="content-section light">
+  <div class="section-badge">Seksi 10 — Analisis SWOT</div>
+  <h2 class="section-title reveal">Analisis <span style="color:var(--green-deep)">SWOT</span></h2>
+  <div class="gold-divider" style="background:linear-gradient(to right, var(--green-deep), transparent);"></div>
+  <div class="swot-grid reveal" style="margin-top:40px;">
+    <div class="swot-cell strength">
+      <div class="swot-label">Strength</div>
+      <ul class="swot-items">
+        <li>Memanfaatkan limbah yang berlimpah dan mudah diperoleh</li>
+        <li>Teknologi ramah lingkungan tanpa emisi berbahaya</li>
+        <li>Biaya bahan baku sangat rendah (limbah gratis)</li>
+        <li>Proses biologis alami, tidak memerlukan bahan kimia berbahaya</li>
+        <li>Mendukung konsep ekonomi sirkular</li>
+      </ul>
+    </div>
+    <div class="swot-cell weakness">
+      <div class="swot-label">Weakness</div>
+      <ul class="swot-items">
+        <li>Output energi masih dalam skala mikro (µA, mV)</li>
+        <li>Memerlukan kondisi anaerob yang terkontrol</li>
+        <li>Waktu start-up biofilm relatif lama</li>
+        <li>Skalabilitas masih menjadi tantangan teknis</li>
+        <li>Variabilitas komposisi limbah mempengaruhi output</li>
+      </ul>
+    </div>
+    <div class="swot-cell opportunity">
+      <div class="swot-label">Opportunity</div>
+      <ul class="swot-items">
+        <li>Potensi pengembangan elektroda berbasis biochar</li>
+        <li>Integrasi dengan sistem TPA dan IPAL kota</li>
+        <li>Dukungan kebijakan energi terbarukan pemerintah</li>
+        <li>Kolaborasi industri popok untuk pengelolaan limbah</li>
+        <li>Pasar bioenergi skala kecil yang terus berkembang</li>
+      </ul>
+    </div>
+    <div class="swot-cell threat">
+      <div class="swot-label">Threat</div>
+      <ul class="swot-items">
+        <li>Kompetisi dengan teknologi energi terbarukan lain</li>
+        <li>Hambatan regulasi dalam pengelolaan limbah medis</li>
+        <li>Persepsi publik negatif terhadap limbah manusia</li>
+        <li>Perubahan tren pasar menuju popok biodegradable</li>
+        <li>Keterbatasan pendanaan riset bioenergi skala mikro</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S11: CONCLUSION ===== -->
+<section class="content-section">
+  <div class="section-badge">Seksi 11 — Kesimpulan</div>
+  <h2 class="section-title reveal" style="text-align:center;">Kesimpulan</h2>
+
+  <div class="conclusion-box reveal" style="margin-top:48px;">
+    <div style="font-size:3rem;margin-bottom:24px;">⚡</div>
+    <div class="big-quote" style="margin:0 auto 32px;max-width:700px;">
+      Inovasi Power of Pee menunjukkan bahwa limbah popok sekali pakai dapat dimanfaatkan sebagai substrat dalam teknologi sel tunam mikrob untuk menghasilkan energi listrik.
+    </div>
+    <p style="font-size:1rem;color:rgba(246,243,233,0.7);line-height:1.8;max-width:650px;margin:0 auto 32px;">
+      Pendekatan ini tidak hanya memberikan solusi terhadap permasalahan limbah yang semakin meningkat, tetapi juga membuka peluang pengembangan bioenergi yang berkelanjutan dan mendukung tercapainya Sustainable Development Goals.
+    </p>
+
+    <div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:32px;">
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold);">✓</div>
+        <div style="font-size:0.85rem;color:rgba(246,243,233,0.7);margin-top:4px;">Limbah → Energi</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--green-bright);">✓</div>
+        <div style="font-size:0.85rem;color:rgba(246,243,233,0.7);margin-top:4px;">Ramah Lingkungan</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold);">✓</div>
+        <div style="font-size:0.85rem;color:rgba(246,243,233,0.7);margin-top:4px;">Ekonomi Sirkular</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--green-bright);">✓</div>
+        <div style="font-size:0.85rem;color:rgba(246,243,233,0.7);margin-top:4px;">SDGs Aligned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Power of Pee</div>
+  <div class="footer-sub">Bioenergy Innovation Project · 2026</div>
+
+  <div class="footer-authors">
+    <div class="author-item">
+      <div class="author-name">Maisha Rayya Ghita Kalani</div>
+      <div class="author-role">Research Lead</div>
+    </div>
+    <div class="author-item">
+      <div class="author-name">Abdullah Azzam</div>
+      <div class="author-role">Researcher</div>
+    </div>
+    <div class="author-item">
+      <div class="author-name">Naufa Nufail</div>
+      <div class="author-role">Researcher</div>
+    </div>
+    <div class="author-item">
+      <div class="author-name">Syifa Nur Malaka Dewi</div>
+      <div class="author-role">Researcher</div>
+    </div>
+  </div>
+
+  <div class="footer-icons">
+    <span class="leaf">🌿</span>
+    <span class="leaf">🦠</span>
+    <span class="leaf">⚡</span>
+    <span class="leaf">🌿</span>
+  </div>
+
+  <div class="footer-year">© 2026 Power of Pee Research Project · All Rights Reserved</div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// ===== PARTICLE CANVAS =====
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 3 + 1,
+    vx: (Math.random() - 0.5) * 0.6,
+    vy: (Math.random() - 0.5) * 0.6,
+    type: Math.random() > 0.6 ? 'electron' : 'bacteria',
+    alpha: Math.random() * 0.6 + 0.2,
+    pulse: Math.random() * Math.PI * 2
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.pulse += 0.03;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+
+    const alpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+    ctx.beginPath();
+    if (p.type === 'electron') {
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(227, 178, 60, ${alpha})`;
+      ctx.shadowBlur = 8; ctx.shadowColor = '#E3B23C';
+    } else {
+      ctx.ellipse(p.x, p.y, p.r * 2.5, p.r * 1.2, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(82, 183, 136, ${alpha})`;
+      ctx.shadowBlur = 6; ctx.shadowColor = '#52b788';
+    }
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+
+  // Draw faint connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100 && particles[i].type === 'electron' && particles[j].type === 'electron') {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(227,178,60,${0.1 * (1 - dist/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// ===== SCROLL REVEAL =====
+const revealEls = document.querySelectorAll('.reveal, .step-item, .roadmap-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// ===== BAR CHART ANIMATION =====
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach((bar, i) => {
+        setTimeout(() => {
+          bar.style.width = bar.dataset.width + '%';
+        }, i * 150);
+      });
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.bar-chart').forEach(chart => barObserver.observe(chart));
+
+// ===== VOLTAGE LINE CHART =====
+const voltageCanvas = document.getElementById('voltageChart');
+if (voltageCanvas) {
+  const vc = voltageCanvas.getContext('2d');
+  const days = ['H1','H2','H3','H4','H5','H6','H7','H8'];
+  const datasets = [
+    { label: 'Reaktor A', data: [180,220,265,290,310,295,305,320], color: '#E3B23C' },
+    { label: 'Reaktor B', data: [210,255,300,335,360,345,350,378], color: '#52b788' },
+    { label: 'Reaktor D', data: [240,290,340,390,420,405,415,432], color: '#26a0da' },
+  ];
+
+  function drawLineChart() {
+    const w = voltageCanvas.width, h = voltageCanvas.height;
+    vc.clearRect(0, 0, w, h);
+    const pad = { t: 20, r: 20, b: 30, l: 50 };
+    const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+    const maxY = 500, minY = 100;
+
+    // Grid
+    vc.strokeStyle = 'rgba(255,255,255,0.05)';
+    vc.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + (ch / 4) * i;
+      vc.beginPath(); vc.moveTo(pad.l, y); vc.lineTo(pad.l + cw, y); vc.stroke();
+      vc.fillStyle = 'rgba(246,243,233,0.3)';
+      vc.font = '9px Space Mono';
+      vc.fillText(Math.round(maxY - (maxY - minY) * i / 4) + 'mV', 2, y + 3);
+    }
+
+    // X axis labels
+    vc.fillStyle = 'rgba(246,243,233,0.4)';
+    vc.font = '9px DM Sans';
+    days.forEach((d, i) => {
+      const x = pad.l + (cw / (days.length - 1)) * i;
+      vc.fillText(d, x - 6, h - 8);
+    });
+
+    // Lines
+    datasets.forEach(ds => {
+      vc.beginPath();
+      ds.data.forEach((val, i) => {
+        const x = pad.l + (cw / (days.length - 1)) * i;
+        const y = pad.t + ch * (1 - (val - minY) / (maxY - minY));
+        i === 0 ? vc.moveTo(x, y) : vc.lineTo(x, y);
+      });
+      vc.strokeStyle = ds.color;
+      vc.lineWidth = 2.5;
+      vc.shadowBlur = 8; vc.shadowColor = ds.color;
+      vc.stroke();
+      vc.shadowBlur = 0;
+
+      // Dots
+      ds.data.forEach((val, i) => {
+        const x = pad.l + (cw / (days.length - 1)) * i;
+        const y = pad.t + ch * (1 - (val - minY) / (maxY - minY));
+        vc.beginPath(); vc.arc(x, y, 3, 0, Math.PI * 2);
+        vc.fillStyle = ds.color;
+        vc.fill();
+      });
+    });
+
+    // Legend
+    datasets.forEach((ds, i) => {
+      vc.fillStyle = ds.color;
+      vc.fillRect(pad.l + i * 90, 8, 10, 3);
+      vc.font = '8px DM Sans';
+      vc.fillStyle = 'rgba(246,243,233,0.6)';
+      vc.fillText(ds.label, pad.l + i * 90 + 14, 11);
+    });
+  }
+  drawLineChart();
+}
+
+// ===== POWER DENSITY CHART =====
+const powerCanvas = document.getElementById('powerChart');
+if (powerCanvas) {
+  const pc = powerCanvas.getContext('2d');
+  const types = ['Kontrol','Tipe A','Tipe B','Tipe C','Tipe D'];
+  const vals = [12, 28, 45, 62, 89];
+  const colors = ['rgba(82,183,136,0.7)','rgba(82,183,136,0.8)','rgba(227,178,60,0.7)','rgba(227,178,60,0.8)','rgba(227,178,60,1)'];
+
+  function drawPowerChart() {
+    const w = powerCanvas.width, h = powerCanvas.height;
+    pc.clearRect(0, 0, w, h);
+    const pad = { t: 20, r: 20, b: 40, l: 50 };
+    const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+    const bw = cw / vals.length - 12;
+    const maxV = 100;
+
+    // Grid
+    pc.strokeStyle = 'rgba(255,255,255,0.05)';
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + (ch / 4) * i;
+      pc.beginPath(); pc.moveTo(pad.l, y); pc.lineTo(pad.l + cw, y); pc.stroke();
+      pc.fillStyle = 'rgba(246,243,233,0.3)';
+      pc.font = '9px Space Mono';
+      pc.fillText(Math.round(maxV * (1 - i / 4)), 2, y + 3);
+    }
+
+    vals.forEach((val, i) => {
+      const x = pad.l + i * (bw + 12) + 6;
+      const barH = (val / maxV) * ch;
+      const y = pad.t + ch - barH;
+
+      // Bar
+      pc.fillStyle = colors[i];
+      pc.shadowBlur = 10; pc.shadowColor = colors[i];
+      pc.fillRect(x, y, bw, barH);
+      pc.shadowBlur = 0;
+
+      // Value label
+      pc.fillStyle = 'rgba(246,243,233,0.9)';
+      pc.font = 'bold 10px Space Mono';
+      pc.textAlign = 'center';
+      pc.fillText(val + ' mW/m²', x + bw/2, y - 6);
+
+      // Type label
+      pc.font = '8px DM Sans';
+      pc.fillStyle = 'rgba(246,243,233,0.5)';
+      pc.fillText(types[i], x + bw/2, pad.t + ch + 16);
+    });
+  }
+  drawPowerChart();
+}
+
+// ===== SAP ANIMATION =====
+const sapCanvas = document.getElementById('sapCanvas');
+if (sapCanvas) {
+  const sc = sapCanvas.getContext('2d');
+  let sapParticles = [];
+  for (let i = 0; i < 30; i++) {
+    sapParticles.push({
+      x: 30 + Math.random() * 220,
+      y: 20 + Math.random() * 140,
+      r: 4 + Math.random() * 4,
+      maxR: 12 + Math.random() * 10,
+      growing: true,
+      speed: 0.04 + Math.random() * 0.03
+    });
+  }
+
+  function animateSAP() {
+    sc.clearRect(0, 0, 280, 180);
+    sc.fillStyle = 'rgba(14,42,31,0.05)';
+    sc.fillRect(0, 0, 280, 180);
+
+    // Water droplets
+    for (let i = 0; i < 5; i++) {
+      const dx = 30 + i * 50;
+      const dy = 5 + Math.sin(Date.now() * 0.001 + i) * 5;
+      sc.beginPath();
+      sc.arc(dx, dy, 3, 0, Math.PI * 2);
+      sc.fillStyle = 'rgba(38,153,214,0.6)';
+      sc.fill();
+      // Drop line
+      sc.beginPath();
+      sc.moveTo(dx, dy + 3);
+      sc.lineTo(dx, dy + 12);
+      sc.strokeStyle = 'rgba(38,153,214,0.3)';
+      sc.lineWidth = 1;
+      sc.stroke();
+    }
+
+    sapParticles.forEach(p => {
+      if (p.growing) {
+        p.r += p.speed;
+        if (p.r >= p.maxR) p.growing = false;
+      } else {
+        p.r -= p.speed * 0.1;
+        if (p.r < 6) p.growing = true;
+      }
+
+      const ratio = (p.r - 4) / (p.maxR - 4);
+      sc.beginPath();
+      sc.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      const g = sc.createRadialGradient(p.x - p.r*0.3, p.y - p.r*0.3, 0, p.x, p.y, p.r);
+      g.addColorStop(0, `rgba(82,183,136,${0.4 + ratio * 0.4})`);
+      g.addColorStop(1, `rgba(31,77,58,${0.3 + ratio * 0.3})`);
+      sc.fillStyle = g;
+      sc.fill();
+      sc.strokeStyle = `rgba(82,183,136,${0.3 + ratio * 0.3})`;
+      sc.lineWidth = 0.5;
+      sc.stroke();
+    });
+
+    sc.fillStyle = 'rgba(246,243,233,0.4)';
+    sc.font = '9px Space Mono';
+    sc.textAlign = 'center';
+    sc.fillText('SAP mengembang menyerap urine...', 140, 165);
+    requestAnimationFrame(animateSAP);
+  }
+  animateSAP();
+}
+
+// ===== RIVER ANIMATION =====
+const riverDiv = document.getElementById('riverDiaper');
+if (riverDiv) {
+  const rCanvas = document.createElement('canvas');
+  rCanvas.width = riverDiv.offsetWidth || 300;
+  rCanvas.height = 120;
+  rCanvas.style.position = 'absolute';
+  rCanvas.style.inset = '0';
+  rCanvas.style.width = '100%';
+  rCanvas.style.height = '100%';
+  riverDiv.appendChild(rCanvas);
+
+  const rc = rCanvas.getContext('2d');
+  const diapersR = [];
+  for (let i = 0; i < 12; i++) {
+    diapersR.push({
+      x: Math.random() * 500, y: 20 + Math.random() * 80,
+      vx: 0.3 + Math.random() * 0.3, vy: (Math.random()-0.5)*0.15,
+      r: 0.6 + Math.random() * 0.4
+    });
+  }
+  function animateRiver() {
+    rc.clearRect(0, 0, rCanvas.width, rCanvas.height);
+    diapersR.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x > rCanvas.width + 20) d.x = -20;
+      if (d.y < 0 || d.y > rCanvas.height) d.vy *= -1;
+      rc.save();
+      rc.translate(d.x, d.y);
+      rc.scale(d.r, d.r);
+      rc.font = '18px serif';
+      rc.fillText('🧷', -9, 9);
+      rc.restore();
+    });
+    requestAnimationFrame(animateRiver);
+  }
+  animateRiver();
+}
+
+// ===== REACTOR SIMULATION =====
+function setReactors(n) {
+  // Update button states
+  document.querySelectorAll('.reactor-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.includes(n + ' ') || b.textContent.includes(n + '\n'));
+  });
+
+  const display = document.getElementById('reactorDisplay');
+  display.innerHTML = '';
+
+  const shown = Math.min(n, 15);
+  for (let i = 0; i < shown; i++) {
+    const unit = document.createElement('div');
+    unit.className = 'reactor-unit';
+    unit.innerHTML = '🧪';
+    unit.style.animationDelay = (i * 0.1) + 's';
+    display.appendChild(unit);
+
+    if (i < shown - 1) {
+      const arrow = document.createElement('div');
+      arrow.style.cssText = 'color:var(--gold);font-size:1rem;opacity:0.6;';
+      arrow.textContent = '→';
+      display.appendChild(arrow);
+    }
+  }
+  if (n > 15) {
+    const more = document.createElement('div');
+    more.style.cssText = 'color:rgba(246,243,233,0.5);font-size:0.85rem;padding:20px;';
+    more.textContent = `... +${n - 15} more`;
+    display.appendChild(more);
+  }
+
+  // Calculate outputs
+  const baseV = 0.42;
+  const totalV = (baseV * n).toFixed(2);
+  const totalP = (baseV * baseV * n * 0.148 * 1000).toFixed(1);
+  const maxV = 50, maxP = 3000;
+
+  document.getElementById('voltOut').innerHTML = totalV + '<span style="font-size:1rem;font-weight:400;">V</span>';
+  document.getElementById('powerOut').innerHTML = totalP + '<span style="font-size:1rem;font-weight:400;">mW</span>';
+  document.getElementById('voltBar').style.width = Math.min(100, (totalV / maxV) * 100) + '%';
+  document.getElementById('powerBar').style.width = Math.min(100, (totalP / maxP) * 100) + '%';
+
+  let emoji, useCase, note;
+  if (n === 1) { emoji='🔦'; useCase='LED Indikator'; note='Cukup untuk LED kecil'; }
+  else if (n <= 5) { emoji='💡'; useCase='Lampu LED'; note='Beberapa lampu LED'; }
+  else if (n <= 10) { emoji='📱'; useCase='Charging Minimal'; note='Pengisian daya lambat'; }
+  else if (n <= 50) { emoji='🏠'; useCase='Sensor IoT'; note='Sistem sensor wireless'; }
+  else { emoji='🌆'; useCase='Microgrid Kecil'; note='Konsep microgrid komunitas'; }
+
+  document.getElementById('powerEmoji').textContent = emoji;
+  document.getElementById('useCase').textContent = emoji + ' ' + useCase;
+  document.getElementById('energyNote').textContent = note;
+}
+setReactors(1);
+
+// ===== NAV SCROLL STYLE =====
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 50
+    ? 'rgba(14, 42, 31, 0.97)'
+    : 'rgba(14, 42, 31, 0.85)';
+});
+</script>
+</body>
+</html>
